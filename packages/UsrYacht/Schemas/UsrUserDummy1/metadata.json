@@ -39,6 +39,7 @@
           "A5": "bc1bedc9-e38a-48b0-bbe6-3db2e6705b30",
           "BL7": "11a47caf-a0d5-41fa-a274-a0b11f77447a",
           "BL8": "dc27988d-fc4f-4b23-a473-2dced6547509",
+          "BM1": 0,
           "BM4": [
             {
               "BL1": "Terrasoft.Core.Process.ProcessSchemaLane",
@@ -73,7 +74,8 @@
           "BL8": "dc27988d-fc4f-4b23-a473-2dced6547509",
           "BN2": "31;31",
           "BO3": true,
-          "FC1": []
+          "FC1": [],
+          "ED1": false
         },
         {
           "BL1": "Terrasoft.Core.Process.ProcessSchemaTerminateEvent",
@@ -83,7 +85,7 @@
           "A4": "dc27988d-fc4f-4b23-a473-2dced6547509",
           "A5": "bc1bedc9-e38a-48b0-bbe6-3db2e6705b30",
           "IL2": "f9844358-d335-45de-9800-662af0704b17",
-          "BL3": "600;184",
+          "BL3": "502;419",
           "BL7": "1bd93619-0574-454e-bb4e-cf53b9eb9470",
           "BL8": "dc27988d-fc4f-4b23-a473-2dced6547509",
           "BN2": "31;31",
@@ -103,7 +105,15 @@
           "CI2": "f09c70e0-39c7-458b-b702-3105b62824d8",
           "CI3": "null",
           "CI5": "FF939598",
-          "CI6": 1
+          "CI6": 1,
+          "CI7": "1;0",
+          "CI8": "-1;0",
+          "CI11": "81;200",
+          "CI12": "502;435",
+          "CI10": {
+            "Item0": "292;200",
+            "Item1": "292;435"
+          }
         }
       ],
       "BK9": [],
