@@ -1,0 +1,1 @@
+DELETE FROM "UsrTrafficLight" WHERE "Name" = 'Blue';
