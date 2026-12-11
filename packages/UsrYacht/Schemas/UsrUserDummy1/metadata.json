@@ -85,12 +85,27 @@
           "A4": "dc27988d-fc4f-4b23-a473-2dced6547509",
           "A5": "bc1bedc9-e38a-48b0-bbe6-3db2e6705b30",
           "IL2": "f9844358-d335-45de-9800-662af0704b17",
-          "BL3": "502;419",
+          "BL3": "923;467",
           "BL7": "1bd93619-0574-454e-bb4e-cf53b9eb9470",
           "BL8": "dc27988d-fc4f-4b23-a473-2dced6547509",
           "BN2": "31;31",
           "BO3": true,
           "FC1": []
+        },
+        {
+          "BL1": "Terrasoft.Core.Process.ProcessSchemaExclusiveGateway",
+          "UId": "23dc96d7-7e20-4b66-b077-194feec44ace",
+          "A2": "ExclusiveGateway1",
+          "A3": "dc27988d-fc4f-4b23-a473-2dced6547509",
+          "A4": "dc27988d-fc4f-4b23-a473-2dced6547509",
+          "A5": "bc1bedc9-e38a-48b0-bbe6-3db2e6705b30",
+          "IL2": "f9844358-d335-45de-9800-662af0704b17",
+          "BL3": "646;430",
+          "BL7": "bd9f7570-6c97-4f16-90e5-663a190c6c7c",
+          "BL8": "dc27988d-fc4f-4b23-a473-2dced6547509",
+          "BN2": "55;55",
+          "BO3": true,
+          "HH2": []
         },
         {
           "BL1": "Terrasoft.Core.Process.ProcessSchemaSequenceFlow",
@@ -102,17 +117,41 @@
           "BL7": "0d8351f6-c2f4-4737-bdd9-6fbfe0837fec",
           "BL8": "dc27988d-fc4f-4b23-a473-2dced6547509",
           "CI1": "c4c40bc0-e5a7-48b9-aa44-a84d4a9ad0ce",
-          "CI2": "f09c70e0-39c7-458b-b702-3105b62824d8",
+          "CI2": "23dc96d7-7e20-4b66-b077-194feec44ace",
           "CI3": "null",
           "CI5": "FF939598",
           "CI6": 1,
           "CI7": "1;0",
           "CI8": "-1;0",
           "CI11": "81;200",
-          "CI12": "502;435",
+          "CI12": "646;458",
           "CI10": {
-            "Item0": "292;200",
-            "Item1": "292;435"
+            "Item0": "364;200",
+            "Item1": "364;458"
+          }
+        },
+        {
+          "BL1": "Terrasoft.Core.Process.ProcessSchemaSequenceFlow",
+          "UId": "f8b8d60c-124c-42b1-b4f7-bcecf0e9ae46",
+          "A2": "DefaultSequenceFlow1",
+          "A3": "dc27988d-fc4f-4b23-a473-2dced6547509",
+          "A4": "dc27988d-fc4f-4b23-a473-2dced6547509",
+          "A5": "bc1bedc9-e38a-48b0-bbe6-3db2e6705b30",
+          "BL7": "573ed909-e069-4161-b193-ae8dd9437c68",
+          "BL8": "dc27988d-fc4f-4b23-a473-2dced6547509",
+          "CI1": "23dc96d7-7e20-4b66-b077-194feec44ace",
+          "CI2": "f09c70e0-39c7-458b-b702-3105b62824d8",
+          "CI3": "null",
+          "CI4": 1,
+          "CI5": "FF939598",
+          "CI6": 1,
+          "CI7": "1;0",
+          "CI8": "-1;0",
+          "CI11": "701;458",
+          "CI12": "923;483",
+          "CI10": {
+            "Item0": "812;458",
+            "Item1": "812;483"
           }
         }
       ],
