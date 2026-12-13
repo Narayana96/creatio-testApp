@@ -37,6 +37,10 @@
   "S2": "b295071f-7ea9-4e62-8d1a-919bf3732ff2",
   "S4": "16be3651-8fe2-4159-8dd0-a803d4683dd3",
   "E6": true,
+  "E12": {
+    "FB1": 3,
+    "FB2": "4f367ca9-549b-4a1a-b64e-a40123f52ac0"
+  },
   "E17": "UsrManagerId",
   "E18": "UsrManagerName"
 }
@@ -131,7 +135,25 @@
   "A3": "4c1bce7f-3b90-4fc3-bae4-7d2c66116140",
   "A4": "4c1bce7f-3b90-4fc3-bae4-7d2c66116140",
   "A5": "e0af36f8-8fa8-4f19-8d2d-718e899021fb",
-  "S2": "5cc8060d-6d10-4773-89fc-8c12d6f659a6"
+  "S2": "5cc8060d-6d10-4773-89fc-8c12d6f659a6",
+  "E12": {
+    "FB1": 2,
+    "FB2": "UsrYachtMinPrice"
+  }
+}
++ MetaData.Schema.D2 {
+  "UId": "2c4cfaac-72e9-c2bd-8b89-8cf16652a384",
+  "A2": "UsrYachtNumber",
+  "A3": "4c1bce7f-3b90-4fc3-bae4-7d2c66116140",
+  "A4": "4c1bce7f-3b90-4fc3-bae4-7d2c66116140",
+  "A5": "e0af36f8-8fa8-4f19-8d2d-718e899021fb",
+  "S2": "325a73b8-0f47-44a0-8412-7606f78003ac",
+  "E5": false,
+  "E12": {
+    "FB1": 4,
+    "FB4": "Y-",
+    "FB5": 4
+  }
 }
 ~ MetaData.Schema.D2 [
   "ae0e45ca-c495-4fe7-a39d-3ab7278e1617",
@@ -150,7 +172,8 @@
   "d15c48c4-b083-d655-0fde-0a2478c8a5a1",
   "686d09ec-050d-a785-2357-9ec792e786f9",
   "22b43ad2-b51f-797e-4f72-253da2f7cbf2",
-  "9f2f3270-6225-2647-b587-45d0d1c7d620"
+  "9f2f3270-6225-2647-b587-45d0d1c7d620",
+  "2c4cfaac-72e9-c2bd-8b89-8cf16652a384"
 ]
 = MetaData.Schema.D20.A2 "UsrYachtEvents"
 + MetaData.Schema.D20.FA1 false
