@@ -1,0 +1,1 @@
+Alter Table "SysAdminUnit" ENABLE Trigger "TRSysAdminUnitRoot"
