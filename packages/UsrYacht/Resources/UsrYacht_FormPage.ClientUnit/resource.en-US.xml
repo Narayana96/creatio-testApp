@@ -4,6 +4,13 @@
 		<Items>
 			<Item Name="Caption" Value="Yachts form page" />
 			<Item Name="LocalizableStrings.Categories_label.Value" Value="Categories" />
+			<Item Name="LocalizableStrings.CrewCannotBeLess.Value" Value="Crew count must be at least 2." />
+			<Item Name="LocalizableStrings.LengthCannotBeLess.Value" Value="This Yacht is too short" />
+			<Item Name="LocalizableStrings.LengthCannotBeMore.Value" Value="The Yacht is too big." />
+			<Item Name="LocalizableStrings.NameCannotBeEmpty.Value" Value="Name cannot be empty or only spaces." />
+			<Item Name="LocalizableStrings.PassangerCannotBeLess.Value" Value="Paggangers count must be at least 1." />
+			<Item Name="LocalizableStrings.PriceCannotBeLess.Value" Value="Price is too low." />
+			<Item Name="LocalizableStrings.PushMeButton_caption.Value" Value="Push Me" />
 			<Item Name="LocalizableStrings.addRecord_an4rtki_caption.Value" Value="Add new" />
 			<Item Name="LocalizableStrings.addRecord_g90sadn_caption.Value" Value="Add new" />
 			<Item Name="LocalizableStrings.addRecord_uywa1o9_caption.Value" Value="Add new" />

@@ -1,0 +1,10 @@
+﻿{
+  "Descriptor": {
+    "UId": "9aa638eb-46dd-4d68-8500-eef455e0e030",
+    "Name": "UsrYachtBusinessRule",
+    "ModifiedOnUtc": "\/Date(1797250840000)\/",
+    "ManagerName": "AddonSchemaManager",
+    "Caption": "Yachts (Business rules)",
+    "DependsOn": []
+  }
+}

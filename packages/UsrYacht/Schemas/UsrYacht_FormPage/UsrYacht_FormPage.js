@@ -1,4 +1,4 @@
-define("UsrYacht_FormPage", /**SCHEMA_DEPS*/[]/**SCHEMA_DEPS*/, function/**SCHEMA_ARGS*/()/**SCHEMA_ARGS*/ {
+define("UsrYacht_FormPage", /**SCHEMA_DEPS*/["@creatio-devkit/common"]/**SCHEMA_DEPS*/, function/**SCHEMA_ARGS*/(sdk)/**SCHEMA_ARGS*/ {
 	return {
 		viewConfigDiff: /**SCHEMA_VIEW_CONFIG_DIFF*/[
 			{
@@ -57,6 +57,27 @@ define("UsrYacht_FormPage", /**SCHEMA_DEPS*/[]/**SCHEMA_DEPS*/, function/**SCHEM
 						}
 					]
 				}
+			},
+			{
+				"operation": "insert",
+				"name": "PushMeButton",
+				"values": {
+					"type": "crt.Button",
+					"caption": "#ResourceString(PushMeButton_caption)#",
+					"color": "outline",
+					"disabled": false,
+					"size": "large",
+					"iconPosition": "left-icon",
+					"visible": true,
+					"clicked": {
+						"request": "usr.PushButtonRequest"
+					},
+					"clickMode": "default",
+					"icon": "copilot-rewrite-friendly-icon"
+				},
+				"parentName": "ActionButtonsContainer",
+				"propertyName": "items",
+				"index": 0
 			},
 			{
 				"operation": "insert",
@@ -424,12 +445,29 @@ define("UsrYacht_FormPage", /**SCHEMA_DEPS*/[]/**SCHEMA_DEPS*/, function/**SCHEM
 					"UsrName": {
 						"modelConfig": {
 							"path": "PDS.UsrName"
-						}
+						},
+						 "validators": {
+                            "MySuperSpaceValidator": {
+                                "type": "usr.SpaceValidator",
+                                "params": {
+                                    "message": "#ResourceString(NameCannotBeEmpty)#"
+                                }
+                            }
+                        }
 					},
 					"PDS_UsrPrice_zft2354": {
 						"modelConfig": {
 							"path": "PDS.UsrPrice"
-						}
+						},
+						  "validators": {
+                            "MySuperValidator": {
+                                "type": "usr.YTValidator",
+                                "params": {
+                                    "settingCode": "UsrYachtMinPrice",
+                                    "message": "#ResourceString(PriceCannotBeLess)#"
+                                }
+                            }
+                        }
 					},
 					"PDS_UsrImage_8a7o43k": {
 						"modelConfig": {
@@ -439,7 +477,23 @@ define("UsrYacht_FormPage", /**SCHEMA_DEPS*/[]/**SCHEMA_DEPS*/, function/**SCHEM
 					"PDS_UsrLength_lrlb4as": {
 						"modelConfig": {
 							"path": "PDS.UsrLength"
-						}
+						},
+						"validators": {
+                            "MySuperValidator": {
+                                "type": "usr.YTValidator",
+                                "params": {
+                                    "settingCode": "UsrYachtMinLength",
+                                    "message": "#ResourceString(LengthCannotBeLess)#"
+                                }
+                            },
+							"MySuperMaxValidator": {
+                                "type": "usr.YTMaxValidator",
+                                "params": {
+                                    "settingCode": "UsrYachtMaxLength",
+                                    "message": "#ResourceString(LengthCannotBeMore)#"
+                                }
+                            }
+                        }
 					},
 					"PDS_UsrCaptain_dceil9a": {
 						"modelConfig": {
@@ -462,12 +516,30 @@ define("UsrYacht_FormPage", /**SCHEMA_DEPS*/[]/**SCHEMA_DEPS*/, function/**SCHEM
 					"PDS_UsrCrewCount_a4gemlf": {
 						"modelConfig": {
 							"path": "PDS.UsrCrewCount"
-						}
+						},
+						"validators": {
+                            "MySuperValidator": {
+                                "type": "usr.YTValidator",
+                                "params": {
+                                    "settingCode": "UsrYachtMinCrew",
+                                    "message": "#ResourceString(CrewCannotBeLess)#"
+                                }
+                            }
+                        }
 					},
 					"PDS_UsrPassengerCount_k43rm8c": {
 						"modelConfig": {
 							"path": "PDS.UsrPassengerCount"
-						}
+						},
+						"validators": {
+                            "MySuperValidator": {
+                                "type": "usr.YTValidator",
+                                "params": {
+                                    "settingCode": "UsrYachtMinPassengers",
+                                    "message": "#ResourceString(PassangerCannotBeLess)#"
+                                }
+                            }
+                        }
 					},
 					"PDS_UsrDriveType_ckglj6l": {
 						"modelConfig": {
@@ -590,8 +662,131 @@ define("UsrYacht_FormPage", /**SCHEMA_DEPS*/[]/**SCHEMA_DEPS*/, function/**SCHEM
 				}
 			}
 		]/**SCHEMA_MODEL_CONFIG_DIFF*/,
-		handlers: /**SCHEMA_HANDLERS*/[]/**SCHEMA_HANDLERS*/,
+		handlers: /**SCHEMA_HANDLERS*/[
+						{
+			    request: "usr.PushButtonRequest",
+			    handler: async (request, next) => {
+			        console.log("Button works...");
+			        Terrasoft.showInformation("My button was pressed.");
+			        const price = await request.$context.PDS_UsrPrice_zft2354;
+			        console.log("Price = " + price);
+			        request.$context.PDS_UsrComment_wk25845 = "comment from JS code!";
+			        return next?.handle(request);
+			    }
+			},
+						{
+			    request: "crt.HandleViewModelAttributeChangeRequest",
+			    handler: async (request, next) => {
+			        if (request.attributeName === "PDS_UsrPrice_zft2354" ||
+			            request.attributeName === "PDS_UsrPassengerCount_k43rm8c") {
+			            const price = await request.$context.PDS_UsrPrice_zft2354;
+			            const passengers = await request.$context.PDS_UsrPassengerCount_k43rm8c;
+			            if (passengers > 0) {   // my addition: avoid dividing by zero
+			                request.$context.PDS_UsrTicketPrice_97gee25 = price / passengers;
+			            }
+			        }
+			        return next?.handle(request);
+			    }
+			},
+				{
+					request: "crt.SaveRecordRequest",
+					handler: async (request, next) => {
+								const crewcnt = await request.$context.PDS_UsrCrewCount_a4gemlf;
+								const passengerscnt = await request.$context.PDS_UsrPassengerCount_k43rm8c;
+								if (crewcnt > passengerscnt){
+									Terrasoft.showInformation("crew can't exceed passengers");
+									return;
+								}
+						return next?.handle(request);
+					}
+				}
+		]/**SCHEMA_HANDLERS*/,
 		converters: /**SCHEMA_CONVERTERS*/{}/**SCHEMA_CONVERTERS*/,
-		validators: /**SCHEMA_VALIDATORS*/{}/**SCHEMA_VALIDATORS*/
+		validators: /**SCHEMA_VALIDATORS*/{
+			"usr.SpaceValidator": {
+                validator: function (config) {
+                    return function (control) {
+                        let value = control.value;
+                        var result;
+                        if (value && value.trim()) {
+                            result = null;
+                        } else {
+                            result = {
+                                "usr.SpaceValidator": { 
+                                    message: config.message
+                                }
+                            };
+                        }
+                        return result;
+                    };
+                },
+                params: [
+                    {
+                        name: "message"
+                    }
+                ],
+                async: false
+            },
+			"usr.YTValidator": {
+                validator: function (config) {
+                    return async function (control) {
+                        let value = control.value;
+                        let setting = await new sdk.SysSettingsService().getByCode(config.settingCode);
+                        let minValue = setting.value;
+                        let valueIsCorrect = value >= minValue;
+                        var result;
+                        if (valueIsCorrect) {
+                            result = null;
+                        } else {
+                            result = {
+                                "usr.YTValidator": {
+                                    message: config.message
+                                }
+                            };
+                        }
+                        return result;
+                    };
+                },
+                params: [
+                    {
+                        name: "settingCode"
+                    },
+                    {
+                        name: "message"
+                    }
+                ],
+                async: true
+            },
+			"usr.YTMaxValidator": {
+                validator: function (config) {
+                    return async function (control) {
+                        let value = control.value;
+                        let setting = await new sdk.SysSettingsService().getByCode(config.settingCode);
+                        let maxValue = setting.value;
+                        let valueIsCorrect = value <= maxValue;
+                        var result;
+                        if (valueIsCorrect) {
+                            result = null;
+                        } else {
+                            result = {
+                                "usr.YTMaxValidator": {
+                                    message: config.message
+                                }
+                            };
+                        }
+                        return result;
+                    };
+                },
+                params: [
+                    {
+                        name: "settingCode"
+                    },
+                    {
+                        name: "message"
+                    }
+                ],
+                async: true
+            }
+		}/**SCHEMA_VALIDATORS*/
 	};
 });
