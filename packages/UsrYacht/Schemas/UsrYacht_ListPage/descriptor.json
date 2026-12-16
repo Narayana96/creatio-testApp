@@ -2,13 +2,12 @@
   "Descriptor": {
     "UId": "eed0ab0e-7af9-41d9-b270-0b23505bbcbf",
     "Name": "UsrYacht_ListPage",
-    "ModifiedOnUtc": "\/Date(1797143201000)\/",
+    "ModifiedOnUtc": "\/Date(1797324663000)\/",
     "Parent": {
       "UId": "b7b898d0-8c77-4953-c097-23fa6800da02",
       "Name": "ListPageV3Template"
     },
     "ManagerName": "ClientUnitSchemaManager",
-    "Caption": "Yachts list page",
-    "DependsOn": []
+    "Caption": "Yachts list page"
   }
 }

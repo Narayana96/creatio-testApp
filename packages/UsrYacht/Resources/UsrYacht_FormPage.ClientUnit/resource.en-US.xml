@@ -3,6 +3,8 @@
 	<Group Type="String">
 		<Items>
 			<Item Name="Caption" Value="Yachts form page" />
+			<Item Name="LocalizableStrings.CaptainEMail_caption.Value" Value="Email address" />
+			<Item Name="LocalizableStrings.CaptainEMail_label.Value" Value="Cap's email" />
 			<Item Name="LocalizableStrings.Categories_label.Value" Value="Categories" />
 			<Item Name="LocalizableStrings.CrewCannotBeLess.Value" Value="Crew count must be at least 2." />
 			<Item Name="LocalizableStrings.LengthCannotBeLess.Value" Value="This Yacht is too short" />

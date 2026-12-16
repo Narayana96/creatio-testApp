@@ -192,6 +192,31 @@ define("UsrYacht_FormPage", /**SCHEMA_DEPS*/["@creatio-devkit/common"]/**SCHEMA_
 			},
 			{
 				"operation": "insert",
+				"name": "CaptainEMail",
+				"values": {
+					"layoutConfig": {
+						"column": 1,
+						"colSpan": 1,
+						"row": 6,
+						"rowSpan": 1
+					},
+					"type": "crt.EmailInput",
+					"label": "#ResourceString(CaptainEMail_label)#",
+					"control": "$PDS_UsrCaptainEmail_2fc6l4v",
+					"labelPosition": "auto",
+					"placeholder": "",
+					"tooltip": "",
+					"needHandleSave": false,
+					"caption": "#ResourceString(CaptainEMail_caption)#",
+					"visible": true,
+					"readonly": true
+				},
+				"parentName": "SideAreaProfileContainer",
+				"propertyName": "items",
+				"index": 5
+			},
+			{
+				"operation": "insert",
 				"name": "Length",
 				"values": {
 					"layoutConfig": {
@@ -446,28 +471,28 @@ define("UsrYacht_FormPage", /**SCHEMA_DEPS*/["@creatio-devkit/common"]/**SCHEMA_
 						"modelConfig": {
 							"path": "PDS.UsrName"
 						},
-						 "validators": {
-                            "MySuperSpaceValidator": {
-                                "type": "usr.SpaceValidator",
-                                "params": {
-                                    "message": "#ResourceString(NameCannotBeEmpty)#"
-                                }
-                            }
-                        }
+						"validators": {
+							"MySuperSpaceValidator": {
+								"type": "usr.SpaceValidator",
+								"params": {
+									"message": "#ResourceString(NameCannotBeEmpty)#"
+								}
+							}
+						}
 					},
 					"PDS_UsrPrice_zft2354": {
 						"modelConfig": {
 							"path": "PDS.UsrPrice"
 						},
-						  "validators": {
-                            "MySuperValidator": {
-                                "type": "usr.YTValidator",
-                                "params": {
-                                    "settingCode": "UsrYachtMinPrice",
-                                    "message": "#ResourceString(PriceCannotBeLess)#"
-                                }
-                            }
-                        }
+						"validators": {
+							"MySuperValidator": {
+								"type": "usr.YTValidator",
+								"params": {
+									"settingCode": "UsrYachtMinPrice",
+									"message": "#ResourceString(PriceCannotBeLess)#"
+								}
+							}
+						}
 					},
 					"PDS_UsrImage_8a7o43k": {
 						"modelConfig": {
@@ -479,21 +504,21 @@ define("UsrYacht_FormPage", /**SCHEMA_DEPS*/["@creatio-devkit/common"]/**SCHEMA_
 							"path": "PDS.UsrLength"
 						},
 						"validators": {
-                            "MySuperValidator": {
-                                "type": "usr.YTValidator",
-                                "params": {
-                                    "settingCode": "UsrYachtMinLength",
-                                    "message": "#ResourceString(LengthCannotBeLess)#"
-                                }
-                            },
+							"MySuperValidator": {
+								"type": "usr.YTValidator",
+								"params": {
+									"settingCode": "UsrYachtMinLength",
+									"message": "#ResourceString(LengthCannotBeLess)#"
+								}
+							},
 							"MySuperMaxValidator": {
-                                "type": "usr.YTMaxValidator",
-                                "params": {
-                                    "settingCode": "UsrYachtMaxLength",
-                                    "message": "#ResourceString(LengthCannotBeMore)#"
-                                }
-                            }
-                        }
+								"type": "usr.YTMaxValidator",
+								"params": {
+									"settingCode": "UsrYachtMaxLength",
+									"message": "#ResourceString(LengthCannotBeMore)#"
+								}
+							}
+						}
 					},
 					"PDS_UsrCaptain_dceil9a": {
 						"modelConfig": {
@@ -518,28 +543,28 @@ define("UsrYacht_FormPage", /**SCHEMA_DEPS*/["@creatio-devkit/common"]/**SCHEMA_
 							"path": "PDS.UsrCrewCount"
 						},
 						"validators": {
-                            "MySuperValidator": {
-                                "type": "usr.YTValidator",
-                                "params": {
-                                    "settingCode": "UsrYachtMinCrew",
-                                    "message": "#ResourceString(CrewCannotBeLess)#"
-                                }
-                            }
-                        }
+							"MySuperValidator": {
+								"type": "usr.YTValidator",
+								"params": {
+									"settingCode": "UsrYachtMinCrew",
+									"message": "#ResourceString(CrewCannotBeLess)#"
+								}
+							}
+						}
 					},
 					"PDS_UsrPassengerCount_k43rm8c": {
 						"modelConfig": {
 							"path": "PDS.UsrPassengerCount"
 						},
 						"validators": {
-                            "MySuperValidator": {
-                                "type": "usr.YTValidator",
-                                "params": {
-                                    "settingCode": "UsrYachtMinPassengers",
-                                    "message": "#ResourceString(PassangerCannotBeLess)#"
-                                }
-                            }
-                        }
+							"MySuperValidator": {
+								"type": "usr.YTValidator",
+								"params": {
+									"settingCode": "UsrYachtMinPassengers",
+									"message": "#ResourceString(PassangerCannotBeLess)#"
+								}
+							}
+						}
 					},
 					"PDS_UsrDriveType_ckglj6l": {
 						"modelConfig": {
@@ -617,6 +642,11 @@ define("UsrYacht_FormPage", /**SCHEMA_DEPS*/["@creatio-devkit/common"]/**SCHEMA_
 						"modelConfig": {
 							"path": "PDS.UsrTicketPrice"
 						}
+					},
+					"PDS_UsrCaptainEmail_2fc6l4v": {
+						"modelConfig": {
+							"path": "PDS.UsrCaptainEmail_2fc6l4v"
+						}
 					}
 				}
 			},
@@ -653,6 +683,10 @@ define("UsrYacht_FormPage", /**SCHEMA_DEPS*/["@creatio-devkit/common"]/**SCHEMA_
 							"attributes": {
 								"UsrStatusDescription": {
 									"path": "UsrStatus.Description",
+									"type": "ForwardReference"
+								},
+								"UsrCaptainEmail_2fc6l4v": {
+									"path": "UsrCaptain.Email",
 									"type": "ForwardReference"
 								}
 							}
