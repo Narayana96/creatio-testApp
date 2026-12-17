@@ -3,12 +3,14 @@
 	<Group Type="String">
 		<Items>
 			<Item Name="Caption" Value="Yachts form page" />
+			<Item Name="LocalizableStrings.Button_u3og6pz_caption.Value" Value="Actions" />
 			<Item Name="LocalizableStrings.CaptainEMail_caption.Value" Value="Email address" />
 			<Item Name="LocalizableStrings.CaptainEMail_label.Value" Value="Cap's email" />
 			<Item Name="LocalizableStrings.Categories_label.Value" Value="Categories" />
 			<Item Name="LocalizableStrings.CrewCannotBeLess.Value" Value="Crew count must be at least 2." />
 			<Item Name="LocalizableStrings.LengthCannotBeLess.Value" Value="This Yacht is too short" />
 			<Item Name="LocalizableStrings.LengthCannotBeMore.Value" Value="The Yacht is too big." />
+			<Item Name="LocalizableStrings.MenuItem_y2avcgg_caption.Value" Value="Average Yacht Ticket Price" />
 			<Item Name="LocalizableStrings.NameCannotBeEmpty.Value" Value="Name cannot be empty or only spaces." />
 			<Item Name="LocalizableStrings.PassangerCannotBeLess.Value" Value="Paggangers count must be at least 1." />
 			<Item Name="LocalizableStrings.PriceCannotBeLess.Value" Value="Price is too low." />
