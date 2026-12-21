@@ -1,0 +1,15 @@
+﻿{
+  "Descriptor": {
+    "UId": "c999eafc-4eb4-4b8d-80e9-ead8b8235fc3",
+    "Name": "CreatioAI",
+    "ModifiedOnUtc": "\/Date(1753903983000)\/",
+    "Parent": {
+      "UId": "7439e0df-4e1a-7a35-641d-9a2907b0b8e3",
+      "Name": "CreatioAI"
+    },
+    "ExtendParent": true,
+    "ManagerName": "CopilotIntentSchemaManager",
+    "Caption": "Creatio.ai Agent",
+    "DependsOn": []
+  }
+}
