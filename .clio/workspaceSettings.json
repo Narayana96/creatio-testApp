@@ -1,6 +1,5 @@
 {
   "Packages": [
-    "Custom",
     "UsrMain",
     "UsrYacht"
   ],
